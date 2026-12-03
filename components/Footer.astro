@@ -24,10 +24,12 @@ const year = new Date().getFullYear();
       <span class="label">The family</span>
       {family.map((f) => <a href={f.href} class:list={{ on: f.key === current }}>{f.label}</a>)}
     </nav>
-    <nav class="sf-col" aria-label="Elsewhere">
-      <span class="label">Elsewhere</span>
-      {socials.map((s) => <a href={s.href} rel="noopener" target="_blank">{s.label} <span aria-hidden="true">↗</span></a>)}
-    </nav>
+    {socials.length > 0 && (
+      <nav class="sf-col" aria-label="Elsewhere">
+        <span class="label">Elsewhere</span>
+        {socials.map((s) => <a href={s.href} rel="noopener" target="_blank">{s.label} <span aria-hidden="true">↗</span></a>)}
+      </nav>
+    )}
   </div>
   <div class="sf-base">
     <span>© {year} Studio Srabon</span>
