@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; }
 }
 .pill:hover { border-color: var(--mist); }
 .pill.book { background: var(--marigold); border-color: var(--marigold); color: #170b02; }
-.pill.book:hover { background: #ff8c3d; }
+.pill.book:hover { background: color-mix(in srgb, var(--marigold) 86%, white); }
 .pill.solid { background: var(--mist); color: var(--night); border-color: var(--mist); }
 .pill .arrow { transition: transform 0.4s var(--ease); }
 .pill:hover .arrow { transform: translateX(4px); }

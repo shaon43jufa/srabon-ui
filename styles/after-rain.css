@@ -1,0 +1,19 @@
+/* After the rain: the gallery's variant. A mist-cream ground with indigo ink.
+   It re-maps the Monsoon tokens, so every shared component (header, footer, pills) follows.
+   The token names keep their night-time meaning in the other sites: here "--night" is the ground,
+   "--mist" the ink. Import after tokens.css and add class="after-rain" to <html>. */
+html.after-rain {
+  --night: #ece5d7;        /* ground: wet paper-white light after a storm (a colour, not a texture) */
+  --night-deep: #e2d9c7;   /* footer, sheets */
+  --storm: #d9cfbb;        /* cards, frames */
+  --mist: #121c30;         /* ink: monsoon indigo */
+  --mist-2: rgba(18, 28, 48, 0.74);
+  --mist-3: rgba(18, 28, 48, 0.52);
+  --mist-line: rgba(18, 28, 48, 0.14);
+  --marigold: #c4520a;     /* the accent, darkened to read on cream (4.6:1) */
+  --rain: #4a6382;         /* meta labels */
+  color-scheme: light;
+}
+html.after-rain ::selection { background: rgba(196, 82, 10, 0.2); color: var(--mist); }
+html.after-rain .pill.book { color: #fff8ef; }
+html.after-rain .pill.book:hover { background: #a94505; }
