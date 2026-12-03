@@ -1,0 +1,6 @@
+/* Bundled fonts: no CDN, works offline. */
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+@import "@fontsource/tiro-bangla/bengali-400.css";

@@ -1,0 +1,55 @@
+---
+/**
+ * Family footer. Props: current, email, socials [{label, href}], links [{href,label}]
+ * Slot: default (a closing line above the rule)
+ */
+import Wordmark from "./Wordmark.astro";
+import { family } from "../js/family.js";
+const { current = "studio", email = "contact@studiosrabon.com", socials = [], links = [] } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="sf">
+  <slot />
+  <div class="sf-grid">
+    <div class="sf-brand">
+      <Wordmark size="m" />
+      <p class="muted">Visuals for music and stories.<br />Made in Dhaka, for artists everywhere.</p>
+      <a class="sf-mail" href={`mailto:${email}`}>{email}</a>
+    </div>
+    <nav class="sf-col" aria-label="This site">
+      <span class="label">Studio</span>
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <nav class="sf-col" aria-label="The family">
+      <span class="label">The family</span>
+      {family.map((f) => <a href={f.href} class:list={{ on: f.key === current }}>{f.label}</a>)}
+    </nav>
+    <nav class="sf-col" aria-label="Elsewhere">
+      <span class="label">Elsewhere</span>
+      {socials.map((s) => <a href={s.href} rel="noopener" target="_blank">{s.label} <span aria-hidden="true">↗</span></a>)}
+    </nav>
+  </div>
+  <div class="sf-base">
+    <span>© {year} Studio Srabon</span>
+    <span>Dhaka · 23.8°N 90.4°E</span>
+    <span lang="bn">শ্রাবণ</span>
+  </div>
+</footer>
+<style>
+  .sf { position: relative; padding: 0 var(--gutter) 28px; background: var(--night-deep); }
+  .sf-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding: 72px 0 56px; border-top: 1px solid var(--mist-line); }
+  .sf-brand p { margin: 18px 0 22px; font-size: 15px; line-height: 1.55; }
+  .sf-mail { font-family: var(--display); font-style: italic; font-size: clamp(22px, 2.4vw, 30px); font-variation-settings: "opsz" 144, "SOFT" 100; text-decoration: none; border-bottom: 1px solid var(--mist-line); transition: border-color 0.4s var(--ease); }
+  .sf-mail:hover { border-color: var(--marigold); }
+  .sf-col { display: grid; align-content: start; gap: 12px; }
+  .sf-col .label { margin-bottom: 6px; }
+  .sf-col a { text-decoration: none; color: var(--mist-2); font-size: 15px; transition: color 0.3s var(--ease); }
+  .sf-col a:hover, .sf-col a.on { color: var(--mist); }
+  .sf-col a.on::before { content: "● "; color: var(--marigold); font-size: 9px; vertical-align: 2px; }
+  .sf-base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--mist-line); font: 600 10.5px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--mist-3); }
+  .sf-base [lang="bn"] { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--rain); }
+  @media (max-width: 860px) {
+    .sf-grid { grid-template-columns: 1fr 1fr; }
+    .sf-brand { grid-column: 1 / -1; }
+  }
+</style>

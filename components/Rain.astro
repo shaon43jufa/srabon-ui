@@ -1,0 +1,13 @@
+---
+// Fixed rain layer. Control it with window.srabonRain.set(0…1).
+const { intensity = 0.25, beat = 92 } = Astro.props;
+---
+<canvas class="rain" data-rain data-intensity={intensity} data-beat={beat} aria-hidden="true"></canvas>
+<style>
+  .rain { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; mix-blend-mode: screen; }
+</style>
+<script>
+  import { createRain } from "../js/rain.js";
+  const c = document.querySelector("[data-rain]");
+  window.srabonRain = createRain(c, { intensity: +c.dataset.intensity, beat: +c.dataset.beat });
+</script>

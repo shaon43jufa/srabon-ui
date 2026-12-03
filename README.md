@@ -1,0 +1,30 @@
+# srabon-ui
+
+The shared **Monsoon** look for every Studio Srabon site: studiosrabon.com, gallery., store., lab. and admin.
+
+| Path | What |
+|---|---|
+| `styles/fonts.css` | Fraunces (display), JetBrains Mono (labels), Tiro Bangla (শ্রাবণ, chapter numerals). Bundled, so it works offline |
+| `styles/base.css` | Tokens, reset, type classes (`.display`, `.label`, `.hot`), pills, word-reveal masks, reduced motion |
+| `components/Header.astro` | Family header with a menu sheet (`current`, `links`, slot `actions`) |
+| `components/Footer.astro` | Family footer (`current`, `email`, `socials`, `links`) |
+| `components/Wordmark.astro` | Studio *Srabon* শ্রাবণ |
+| `components/Grain.astro` | Film grain |
+| `components/Rain.astro` + `js/rain.js` | Canvas rain; `window.srabonRain.set(0…1)` |
+| `js/motion.js` | Lenis + GSAP ScrollTrigger, `revealWords`, `revealAll`, `magnetic` |
+
+**Palette:**
+
+| Name | Hex | Role |
+|---|---|---|
+| Monsoon night | `#0E1626` | Ground |
+| Storm blue | `#1B2A44` | Ground 2 |
+| Mist cream | `#EDE6D8` | Ink |
+| Marigold | `#FF7A1F` | Accent, ≈5% of pixels |
+| Rain-light | `#7FA6C9` | Meta labels |
+
+**House ease:** `cubic-bezier(0.16, 1, 0.3, 1)`
+
+**Installing:**
+- **On the PC:** sites use `"srabon-ui": "file:../srabon-ui"`.
+- **In GitHub Actions:** each site's workflow checks this repo out next to it, so the `file:` path still works.

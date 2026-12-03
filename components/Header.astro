@@ -1,0 +1,101 @@
+---
+/**
+ * Family header. Props:
+ *  current: "studio" | "gallery" | "store" | "lab"
+ *  links:   [{ href, label }]  (this site's own pages)
+ *  home:    wordmark link
+ * Slot "actions": right side (sound toggle, Book pill …)
+ */
+import Wordmark from "./Wordmark.astro";
+import { family } from "../js/family.js";
+const { current = "studio", links = [], home = "/" } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class="sh" data-sh>
+  <div class="sh-in">
+    <Wordmark href={home} />
+    <nav class="sh-links" aria-label="Main">
+      {links.map((l) => <a href={l.href} aria-current={path.startsWith(l.href) && l.href !== "/" ? "page" : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="sh-actions">
+      <slot name="actions" />
+      <button class="sh-menu" type="button" aria-expanded="false" aria-controls="sh-sheet" data-sh-menu>
+        <span class="sh-menu-label">Menu</span><span class="sh-bars" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="sh-sheet" id="sh-sheet" data-sh-sheet hidden>
+  <div class="sh-sheet-in">
+    <nav class="sh-sheet-links" aria-label="Menu">
+      {links.map((l, i) => <a href={l.href}><span class="n" lang="bn">{["১","২","৩","৪","৫","৬","৭"][i]}</span>{l.label}</a>)}
+    </nav>
+    <div class="sh-sheet-family">
+      <span class="label">The family</span>
+      {family.map((f) => <a href={f.href} class:list={{ on: f.key === current }}>{f.label}<span class="muted">{f.note}</span></a>)}
+    </div>
+    <slot name="sheet" />
+  </div>
+</div>
+
+<style>
+  .sh { position: fixed; inset: 0 0 auto; z-index: 60; height: var(--header-h); transition: transform 0.6s var(--ease), background 0.5s var(--ease); }
+  .sh.hide { transform: translateY(-100%); }
+  .sh.solid { background: color-mix(in srgb, var(--night) 72%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .sh-in { height: 100%; display: flex; align-items: center; gap: 28px; padding: 0 var(--gutter); }
+  .sh-links { display: flex; gap: 26px; margin-left: auto; }
+  .sh-links a { position: relative; font: 600 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--mist-2); padding: 6px 0; transition: color 0.3s var(--ease); }
+  .sh-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.5s var(--ease); }
+  .sh-links a:hover, .sh-links a[aria-current] { color: var(--mist); }
+  .sh-links a:hover::after, .sh-links a[aria-current]::after { transform: scaleX(1); transform-origin: left; }
+  .sh-actions { display: flex; align-items: center; gap: 10px; }
+  .sh-menu { display: none; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--mist-line); background: transparent; cursor: pointer; font: 600 11px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+  .sh-bars { display: grid; gap: 4px; }
+  .sh-bars i { display: block; width: 16px; height: 1.5px; background: currentColor; transition: transform 0.5s var(--ease); }
+  .sh-menu[aria-expanded="true"] .sh-bars i:first-child { transform: translateY(2.75px) rotate(45deg); }
+  .sh-menu[aria-expanded="true"] .sh-bars i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+
+  .sh-sheet { position: fixed; inset: 0; z-index: 55; background: var(--night-deep); clip-path: inset(0 0 100% 0); transition: clip-path 0.9s var(--ease-inout); }
+  .sh-sheet.open { clip-path: inset(0 0 0 0); }
+  .sh-sheet-in { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--header-h) + 4vh) var(--gutter) 6vh; overflow-y: auto; }
+  .sh-sheet-links { display: grid; gap: 1vh; }
+  .sh-sheet-links a { display: flex; align-items: baseline; gap: 18px; font-family: var(--display); font-weight: 340; font-variation-settings: "opsz" 144, "SOFT" 50; font-size: clamp(40px, 11vw, 96px); line-height: 1.02; letter-spacing: -0.02em; text-decoration: none; }
+  .sh-sheet-links .n { font-size: 0.34em; color: var(--rain); width: 1.4em; }
+  .sh-sheet-family { display: grid; gap: 10px; margin-top: 6vh; }
+  .sh-sheet-family a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--mist-line); text-decoration: none; font: 600 12px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+  .sh-sheet-family a.on { color: var(--marigold); }
+  .sh-sheet-family .muted { text-transform: none; letter-spacing: 0; font: 400 13px/1.2 var(--sans); }
+
+  @media (max-width: 960px) {
+    .sh-links { display: none; }
+    .sh-actions { margin-left: auto; }
+    .sh-menu { display: inline-flex; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector("[data-sh]");
+  const sheet = document.querySelector("[data-sh-sheet]");
+  const button = document.querySelector("[data-sh-menu]");
+  let lastY = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    const open = button.getAttribute("aria-expanded") === "true";
+    header.classList.toggle("solid", y > 40);
+    if (!open) header.classList.toggle("hide", y > lastY && y > 320);
+    lastY = y;
+  }, { passive: true });
+
+  function setOpen(open) {
+    button.setAttribute("aria-expanded", String(open));
+    button.querySelector(".sh-menu-label").textContent = open ? "Close" : "Menu";
+    if (open) { sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add("open")); }
+    else { sheet.classList.remove("open"); setTimeout(() => { if (button.getAttribute("aria-expanded") === "false") sheet.hidden = true; }, 900); }
+    document.documentElement.classList.toggle("menu-open", open);
+    window.dispatchEvent(new CustomEvent("srabon:menu", { detail: open }));
+  }
+  button.addEventListener("click", () => setOpen(button.getAttribute("aria-expanded") !== "true"));
+  sheet.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && button.getAttribute("aria-expanded") === "true") setOpen(false); });
+</script>

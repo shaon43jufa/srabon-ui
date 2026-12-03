@@ -1,0 +1,33 @@
+/* Monsoon: the Studio Srabon palette, type and motion. */
+:root {
+  /* ground */
+  --night: #0e1626;        /* monsoon night */
+  --night-deep: #0a101d;
+  --storm: #1b2a44;        /* storm blue */
+  /* ink */
+  --mist: #ede6d8;         /* mist cream */
+  --mist-2: rgba(237, 230, 216, 0.74);
+  --mist-3: rgba(237, 230, 216, 0.5);
+  --mist-line: rgba(237, 230, 216, 0.14);
+  /* accent: ~5% of pixels, key words and the Book button only */
+  --marigold: #ff7a1f;
+  /* meta labels */
+  --rain: #7fa6c9;
+
+  /* cream chapter (palette inverted) */
+  --cream-ground: #ede6d8;
+  --cream-ink: #0e1626;
+  --cream-meta: #4d6684;
+
+  --display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --bangla: "Tiro Bangla", "Noto Serif Bengali", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);        /* house ease: reveals, UI */
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1); /* curtains, page moves */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --header-h: 76px;
+}
