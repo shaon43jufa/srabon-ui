@@ -6,14 +6,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
+gsap.registerPlugin(ScrollTrigger);
+gsap.defaults({ ease: "expo.out", duration: 1.1 });
 export { gsap, ScrollTrigger };
 export const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const coarse = typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 
 let lenis = null;
 export function initMotion() {
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.defaults({ ease: "expo.out", duration: 1.1 });
   if (reduce || lenis) return { gsap, ScrollTrigger, lenis };
   lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
   lenis.on("scroll", ScrollTrigger.update);
