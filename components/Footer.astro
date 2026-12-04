@@ -1,11 +1,14 @@
 ---
 /**
- * Family footer. Props: current, email, socials [{label, href}], links [{href,label}]
+ * Family footer. Props: current, email, socials [{label, href}], links [{href,label}], title (this site's column), tagline
  * Slot: default (a closing line above the rule)
  */
 import Wordmark from "./Wordmark.astro";
 import { family } from "../js/family.js";
-const { current = "studio", email = "contact@studiosrabon.com", socials = [], links = [] } = Astro.props;
+const {
+  current = "studio", email = "contact@studiosrabon.com", socials = [], links = [], title = "Studio",
+  tagline = "Visuals for music and stories.<br />Made in Dhaka, for artists everywhere.",
+} = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="sf">
@@ -13,11 +16,11 @@ const year = new Date().getFullYear();
   <div class="sf-grid">
     <div class="sf-brand">
       <Wordmark size="m" />
-      <p class="muted">Visuals for music and stories.<br />Made in Dhaka, for artists everywhere.</p>
+      <p class="muted" set:html={tagline} />
       <a class="sf-mail" href={`mailto:${email}`}>{email}</a>
     </div>
     <nav class="sf-col" aria-label="This site">
-      <span class="label">Studio</span>
+      <span class="label">{title}</span>
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
     <nav class="sf-col" aria-label="The family">
