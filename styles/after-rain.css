@@ -12,6 +12,7 @@ html.after-rain {
   --mist-line: rgba(18, 28, 48, 0.14);
   --marigold: #c4520a;     /* the accent, darkened to read on cream (4.6:1) */
   --rain: #4a6382;         /* meta labels */
+  --boat-shade: #34446a;   /* the boat's hull ends on cream */
   color-scheme: light;
 }
 html.after-rain ::selection { background: rgba(196, 82, 10, 0.2); color: var(--mist); }

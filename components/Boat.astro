@@ -1,0 +1,21 @@
+---
+/**
+ * The paper boat (কাগজের নৌকা), the Studio Srabon mark.
+ * The SVGs in ../brand/ are synced from whoami/brand/logo/make_logo.py: edit the logo there.
+ * The paper takes the text colour (currentColor), the hull ends use --boat-shade, the lit face is marigold.
+ *  cut:   "small" (40 px and below: header, buttons) | "boat" (no water) | "full" (with water)
+ *  label: true = announce "Studio Srabon" to screen readers (default: decorative)
+ *  class: extra class on the <svg>
+ * Animate it on the client with BoatMotion from "srabon-ui/brand/boat-motion.js".
+ */
+import small from "../brand/boat-small.svg?raw";
+import boat from "../brand/boat-boat.svg?raw";
+import full from "../brand/boat-full.svg?raw";
+
+const { cut = "small", label = false, class: cls = "" } = Astro.props;
+const svgs = { small, boat, full };
+let svg = svgs[cut] ?? small;
+if (!label) svg = svg.replace('role="img" aria-label="Studio Srabon"', 'aria-hidden="true" focusable="false"');
+svg = svg.replace("<svg ", `<svg class="boat-mark ${cls}" `);
+---
+<Fragment set:html={svg} />

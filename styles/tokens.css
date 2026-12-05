@@ -13,6 +13,8 @@
   --marigold: #ff7a1f;
   /* meta labels */
   --rain: #7fa6c9;
+  /* the paper boat's shaded hull ends (the paper itself is the text colour) */
+  --boat-shade: #cdbfa6;
 
   /* cream chapter (palette inverted) */
   --cream-ground: #ede6d8;
