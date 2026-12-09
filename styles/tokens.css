@@ -23,7 +23,6 @@
 
   --display: "Fraunces Variable", "Fraunces", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --bangla: "Tiro Bangla", "Noto Serif Bengali", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);        /* house ease: reveals, UI */

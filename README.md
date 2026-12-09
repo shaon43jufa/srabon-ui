@@ -4,7 +4,7 @@ The shared **Monsoon** look for every Studio Srabon site: studiosrabon.com, gall
 
 | Path | What |
 |---|---|
-| `styles/fonts.css` | Fraunces (display), JetBrains Mono (labels), Tiro Bangla (only for the few Bangla words left on the pages). Bundled, so it works offline |
+| `styles/fonts.css` | Fraunces (display), JetBrains Mono (labels). No Bangla on the sites (user, 2026-12-10). Bundled, so it works offline |
 | `styles/base.css` | Tokens, reset, type classes (`.display`, `.label`, `.hot`, `.idx` = index numbers), pills, word-reveal masks, reduced motion. **Numbers are always English digits** (chapter marks, steps, counters, 404), set in `.idx` (Fraunces italic) |
 | `components/Header.astro` | Family header with a menu sheet (`current`, `links`, slot `actions`) |
 | `components/Footer.astro` | Family footer (`current`, `email`, `socials`, `links`) |
