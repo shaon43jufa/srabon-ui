@@ -20,6 +20,9 @@ button { font: inherit; color: inherit; }
 ::selection { background: rgba(255, 122, 31, 0.28); color: var(--mist); }
 :focus-visible { outline: 2px solid var(--rain); outline-offset: 3px; border-radius: 4px; }
 [lang="bn"] { font-family: var(--bangla); font-style: normal; letter-spacing: 0; }
+/* index numbers are always English digits (user, 2026-12-10): chapter marks, steps, counters, 404.
+   (.num is taken: the gallery and store use it for mono prices) */
+.idx { font-family: var(--display); font-style: italic; font-weight: 400; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-variant-numeric: lining-nums; letter-spacing: 0; text-transform: none; }
 
 /* ---- type ---- */
 .display {

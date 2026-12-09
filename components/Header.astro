@@ -29,7 +29,7 @@ const path = Astro.url.pathname;
 <div class="sh-sheet" id="sh-sheet" data-sh-sheet hidden>
   <div class="sh-sheet-in">
     <nav class="sh-sheet-links" aria-label="Menu">
-      {links.map((l, i) => <a href={l.href}><span class="n" lang="bn">{["১","২","৩","৪","৫","৬","৭"][i]}</span>{l.label}</a>)}
+      {links.map((l, i) => <a href={l.href}><span class="n idx">{i + 1}</span>{l.label}</a>)}
     </nav>
     <div class="sh-sheet-family">
       <span class="label">The family</span>
