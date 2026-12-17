@@ -44,7 +44,8 @@ button { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* word / line reveal masks (motion.js fills them) */
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* padding-bottom must reach below the deepest descender (Fraunces g/j/y ≈ 0.26em), or the mask clips it */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.3em; margin-bottom: -0.3em; }
 .w > span { display: inline-block; will-change: transform; }
 
 /* ---- pills ---- */
