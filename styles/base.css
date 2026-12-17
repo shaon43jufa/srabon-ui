@@ -44,8 +44,10 @@ button { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* word / line reveal masks (motion.js fills them) */
-/* padding-bottom must reach below the deepest descender (Fraunces g/j/y ≈ 0.26em), or the mask clips it */
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.3em; margin-bottom: -0.3em; }
+/* the mask must reach past the glyphs: descenders (Fraunces g/j/y ≈ 0.26em) below, and italic overhang
+   (the ? in "yours?" hangs ≈ 0.11em right) and tall tops on the sides. The negative margins keep the layout unchanged. */
+.w { display: inline-block; overflow: hidden; vertical-align: top;
+  padding: 0.16em 0.18em 0.3em 0; margin: -0.16em -0.18em -0.3em 0; }
 .w > span { display: inline-block; will-change: transform; }
 
 /* ---- pills ---- */
